@@ -6,36 +6,14 @@ images are involved.
 
 ## Source
 
-Nocturne v0.3.2 plus nine changes, each as submitted upstream, from
-[purplenoodlesoop/nocturne `deploy/v0.3.2`](https://github.com/purplenoodlesoop/nocturne/tree/deploy/v0.3.2):
+Nocturne v0.3.4 plus one change, from
+[purplenoodlesoop/nocturne `deploy/v0.3.4`](https://github.com/purplenoodlesoop/nocturne/tree/deploy/v0.3.4):
 
-- v3 settings writes are announced on the `settings` storage socket, which AAPS 4.0 client
-  control needs ([nightscout/nocturne#3454](https://github.com/nightscout/nocturne/pull/3454)).
-- AAPS 4.0 uploads are recognised as AAPS rather than OpenAPS
-  ([nightscout/nocturne#3467](https://github.com/nightscout/nocturne/pull/3467)).
-- The loop and IOB pill times follow the 12/24-hour preference
-  ([nightscout/nocturne#3468](https://github.com/nightscout/nocturne/pull/3468)).
-- An AAPS phone's loop status is listed as an AndroidAPS data source rather than OpenAPS
-  (the first commit of [nightscout/nocturne#3469](https://github.com/nightscout/nocturne/pull/3469);
-  its second commit covers a connections list v0.3.2 does not have).
-- A status-rail pill for the link battery voltage AndroidAPS reports for an OrangeLink
-  ([nightscout/nocturne#3470](https://github.com/nightscout/nocturne/pull/3470), with
-  [nightscout/AndroidAPS#5594](https://github.com/nightscout/AndroidAPS/pull/5594) on the phone).
-- The dashboard's prediction curves refresh when a newer reading arrives instead of keeping
-  the forecast from page load ([nightscout/nocturne#3497](https://github.com/nightscout/nocturne/pull/3497)).
-- A v3 settings document keeps its own non-string `key` field, which AAPS 4.0 uses for the
-  answer to a client-control key exchange
-  ([nightscout/nocturne#3498](https://github.com/nightscout/nocturne/pull/3498)).
-- The sidebar sparkline and the clock face charts follow the chosen line colour mode, as the
-  dashboard chart does ([nightscout/nocturne#3940](https://github.com/nightscout/nocturne/pull/3940);
-  only its import line differs, since v0.3.2's clock renderer imports no other appearance setting).
-- A collapsed sidebar stays collapsed across page loads, for a year after the last toggle
-  ([nightscout/nocturne#4065](https://github.com/nightscout/nocturne/pull/4065)).
-- The dashboard and day charts draw temporary targets as the Time spans page does, with their value
-  and reason in the tooltip (fork only, no upstream pull request).
+- The dashboard and day charts draw temporary targets as the therapy timeline does, with their
+  value and reason in the tooltip
+  ([nightscout/nocturne#4777](https://github.com/nightscout/nocturne/pull/4777)).
 
-The reported version stays 0.3.2. `nix run .#update -- <tag>` returns to an upstream tag once a
-release carries the fixes.
+`nix run .#update -- <tag>` returns to an upstream tag once a release carries it.
 
 ## What gets built
 

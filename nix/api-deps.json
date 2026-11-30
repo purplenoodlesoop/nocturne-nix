@@ -695,9 +695,24 @@
     "hash": "sha256-T6FY1g7u6Eepuycwq6Ch32nHce/zdVaTcwFS8l7U4nA="
   },
   {
-    "pname": "SixLabors.ImageSharp",
-    "version": "3.1.12",
-    "hash": "sha256-FR8v74w4P/1AZdW5ARW0y8zgDqLtvhxQmL1CKv68xR0="
+    "pname": "SkiaSharp",
+    "version": "4.155.2",
+    "hash": "sha256-Y8/04TbRKcu5K3j9+8vIhDd6Xi+AXm+adVuQk12CVgY="
+  },
+  {
+    "pname": "SkiaSharp.NativeAssets.Linux.NoDependencies",
+    "version": "4.155.2",
+    "hash": "sha256-vfhm8a3LRTdpsAvX8BTVh8r/ylE9mebTI5K8CIzADhU="
+  },
+  {
+    "pname": "SkiaSharp.NativeAssets.macOS",
+    "version": "4.155.2",
+    "hash": "sha256-PINGVHEZQl1u8QFhYUgbZ1zGZY9qfpz+dPoxnsXZkkQ="
+  },
+  {
+    "pname": "SkiaSharp.NativeAssets.Win32",
+    "version": "4.155.2",
+    "hash": "sha256-9z8mYzu3GDy4VMfHi8ktZHnkJi1bgNnWpHvL8HKhArY="
   },
   {
     "pname": "Snappier",

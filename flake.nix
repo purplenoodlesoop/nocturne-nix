@@ -8,12 +8,12 @@
     };
 
     nocturne-src = {
-      url = "github:purplenoodlesoop/nocturne/e0cb3ce803a9ca86612107d1c83ee961d7cc9032";
+      url = "github:purplenoodlesoop/nocturne/9c16c09976550c4dd607295c55cda29774ec8134";
       flake = false;
     };
 
     water-ui-src = {
-      url = "github:ryceg/water-ui/30918ec89bd1f400a86cc427c95d7679dc2eed4a";
+      url = "github:ryceg/water-ui/8acf0dd2dc9a521bc571bada8f5c00880fb76a70";
       flake = false;
     };
   };

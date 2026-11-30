@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
     pnpm = pnpm_11;
     pnpmWorkspaces = workspaces;
     fetcherVersion = 5;
-    hash = "sha256-cFG0pt2b7wHIHGQv4pezqRS2Kd8sdeCDomUlSxODh0U=";
+    hash = "sha256-6YnJUBKrPtY5CApezZytvCSQS5tJg1q3Vw/qP0N8Ogk=";
   };
 
   nativeBuildInputs = [
@@ -71,10 +71,10 @@ stdenv.mkDerivation (finalAttrs: {
   buildPhase = ''
     runHook preBuild
 
-    mkdir -p packages/app/src/lib/api/generated vendor/water-ui/packages/water-ui/src/wasm
-    cp ${apiClient}/* packages/app/src/lib/api/generated/
+    mkdir -p packages/api-client/src vendor/water-ui/packages/water-ui/src/wasm
+    cp ${apiClient}/* packages/api-client/src/
     cp ${waterUiWasm}/* vendor/water-ui/packages/water-ui/src/wasm/
-    chmod -R u+w packages/app/src/lib/api/generated vendor/water-ui/packages/water-ui/src/wasm
+    chmod -R u+w packages/api-client/src vendor/water-ui/packages/water-ui/src/wasm
 
     pnpm run generate-zod-schemas
     pnpm run generate-remote-functions

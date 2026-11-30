@@ -58,17 +58,17 @@
     "nocturne-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1795562065,
-        "narHash": "sha256-1WMDHyV/VUGzcu/Lrtm623A69+H9b/nfdlSLr8TGeLE=",
+        "lastModified": 1796077694,
+        "narHash": "sha256-/cmvyvL8Kgt3PiRCVIm6TD14ghJ5G1DZXX5fmljuKDY=",
         "owner": "purplenoodlesoop",
         "repo": "nocturne",
-        "rev": "e0cb3ce803a9ca86612107d1c83ee961d7cc9032",
+        "rev": "9c16c09976550c4dd607295c55cda29774ec8134",
         "type": "github"
       },
       "original": {
         "owner": "purplenoodlesoop",
         "repo": "nocturne",
-        "rev": "e0cb3ce803a9ca86612107d1c83ee961d7cc9032",
+        "rev": "9c16c09976550c4dd607295c55cda29774ec8134",
         "type": "github"
       }
     },
@@ -98,17 +98,17 @@
     "water-ui-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1792901033,
-        "narHash": "sha256-4+KBsQXDoqmLRwaLQ72hcZVEUVo+GVMvq6eez1DKwPI=",
+        "lastModified": 1795497315,
+        "narHash": "sha256-FxZmLSM+gRbJpekRTccxpRa4nJfGB2oCARqVuDMgpxA=",
         "owner": "ryceg",
         "repo": "water-ui",
-        "rev": "30918ec89bd1f400a86cc427c95d7679dc2eed4a",
+        "rev": "8acf0dd2dc9a521bc571bada8f5c00880fb76a70",
         "type": "github"
       },
       "original": {
         "owner": "ryceg",
         "repo": "water-ui",
-        "rev": "30918ec89bd1f400a86cc427c95d7679dc2eed4a",
+        "rev": "8acf0dd2dc9a521bc571bada8f5c00880fb76a70",
         "type": "github"
       }
     }

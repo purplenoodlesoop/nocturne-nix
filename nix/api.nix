@@ -17,6 +17,7 @@ buildDotnetModule {
   inherit version src;
 
   projectFile = "src/API/Nocturne.API/Nocturne.API.csproj";
+  testProjectFile = "src/Infrastructure/Nocturne.Infrastructure.Data.Migrations/Nocturne.Infrastructure.Data.Migrations.csproj";
   nugetDeps = ./api-deps.json;
 
   dotnet-sdk = dotnet.sdk_11_0;
@@ -57,7 +58,7 @@ buildDotnetModule {
   '';
 
   postInstall = ''
-    cp -r src/Web/packages/app/src/lib/api/generated "$client"
+    cp -r src/Web/packages/api-client/src "$client"
   '';
 
   executables = [ "Nocturne.API" ];
