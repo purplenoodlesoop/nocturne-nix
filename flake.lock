@@ -58,17 +58,17 @@
     "nocturne-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796077694,
-        "narHash": "sha256-/cmvyvL8Kgt3PiRCVIm6TD14ghJ5G1DZXX5fmljuKDY=",
-        "owner": "purplenoodlesoop",
+        "lastModified": 1796435960,
+        "narHash": "sha256-kRmiAVypqxSGnO39kXtKHWZwr7Qo49GeMzwlQPqcXFg=",
+        "owner": "nightscout",
         "repo": "nocturne",
-        "rev": "9c16c09976550c4dd607295c55cda29774ec8134",
+        "rev": "1f5c315e4c4a907aec9e4a495bce621e86f70bfb",
         "type": "github"
       },
       "original": {
-        "owner": "purplenoodlesoop",
+        "owner": "nightscout",
+        "ref": "v0.4.0",
         "repo": "nocturne",
-        "rev": "9c16c09976550c4dd607295c55cda29774ec8134",
         "type": "github"
       }
     },

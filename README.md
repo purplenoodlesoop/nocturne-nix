@@ -6,14 +6,8 @@ images are involved.
 
 ## Source
 
-Nocturne v0.3.4 plus one change, from
-[purplenoodlesoop/nocturne `deploy/v0.3.4`](https://github.com/purplenoodlesoop/nocturne/tree/deploy/v0.3.4):
-
-- The dashboard and day charts draw temporary targets as the therapy timeline does, with their
-  value and reason in the tooltip
-  ([nightscout/nocturne#4777](https://github.com/nightscout/nocturne/pull/4777)).
-
-`nix run .#update -- <tag>` returns to an upstream tag once a release carries it.
+Nocturne v0.4.0, the upstream tag as released, with no changes on top.
+`nix run .#update -- <tag>` moves to another upstream tag.
 
 ## What gets built
 
@@ -94,7 +88,7 @@ DNS-01 challenge and a wildcard DNS record pointing at the host.
 ## Tasks
 
 ```
-nix run .#update -- v0.3.3   # move the pin, water-ui, the NuGet lock and the pnpm hash together
+nix run .#update -- v0.4.0   # move the pin, water-ui, the NuGet lock and the pnpm hash together
 nix run .#fmt
 nix flake check              # builds everything; on Linux also boots the module in a VM
 ```

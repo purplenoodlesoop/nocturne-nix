@@ -8,7 +8,7 @@
     };
 
     nocturne-src = {
-      url = "github:purplenoodlesoop/nocturne/9c16c09976550c4dd607295c55cda29774ec8134";
+      url = "github:nightscout/nocturne/v0.4.0";
       flake = false;
     };
 

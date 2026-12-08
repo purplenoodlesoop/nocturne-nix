@@ -41,9 +41,10 @@ in
         echo "==> refreshing the pnpm hash"
         ${pkgs.gnused}/bin/sed -i \
           "s|hash = \"sha256-.*\";|hash = \"sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=\";|" nix/web.nix
-        got=$(${pkgs.nix}/bin/nix build .#nocturne-web.pnpmDeps --no-link 2>&1 \
+        # The build fails on purpose here: the mismatch message carries the real hash.
+        got=$({ ${pkgs.nix}/bin/nix build .#nocturne-web.pnpmDeps --no-link 2>&1 || true; } \
           | ${pkgs.gnugrep}/bin/grep -oE 'got: *sha256-[A-Za-z0-9+/=]+' \
-          | ${pkgs.gnused}/bin/sed 's/got: *//' | head -1)
+          | ${pkgs.gnused}/bin/sed 's/got: *//' | head -1 || true)
         if [ -z "$got" ]; then
           echo "could not determine the pnpm hash" >&2
           exit 1
