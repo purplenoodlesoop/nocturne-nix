@@ -20,6 +20,11 @@ buildDotnetModule {
   testProjectFile = "src/Infrastructure/Nocturne.Infrastructure.Data.Migrations/Nocturne.Infrastructure.Data.Migrations.csproj";
   nugetDeps = ./api-deps.json;
 
+  # xDrip+ sent the same readings again without end, and each was stored as a
+  # new row. Drop it when upstream stores a re-sent reading without a sync
+  # identifier once and xDrip+ on the phone is 2026.12.11 or newer.
+  patches = [ ./patches/xdrip-resend.patch ];
+
   dotnet-sdk = dotnet.sdk_11_0;
   dotnet-runtime = dotnet.aspnetcore_11_0;
 

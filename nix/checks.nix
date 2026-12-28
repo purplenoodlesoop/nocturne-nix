@@ -51,6 +51,9 @@ let
     };
 
     testScript = ''
+      import json
+      from datetime import datetime, timedelta, timezone
+
       def check(machine, front):
           machine.wait_for_unit("nocturne-database.service")
           machine.wait_for_unit("nocturne-api.service")
@@ -75,11 +78,43 @@ let
 
           machine.fail("ss -tlnH | grep -E ':(5080|5081|5082) ' | grep -v '127.0.0.1'")
 
+      def xdrip_resend(machine):
+          """xDrip+ sends a batch without identifiers, and again whenever it dislikes the answer."""
+          machine.succeed("sudo -u postgres psql -v ON_ERROR_STOP=1 -d nocturne -f ${./xdrip-tenant.sql}")
+          start = datetime.now(timezone.utc) - timedelta(hours=20)
+          batch = [
+              {
+                  "timestamp": (start + timedelta(minutes=5 * i)).isoformat(timespec="milliseconds"),
+                  "mgdl": 100 + i % 40,
+                  "device": "xDrip-LimiTTer",
+                  "app": "xDrip+",
+                  "dataSource": "LimiTTer",
+                  "direction": "Flat",
+              }
+              for i in range(200)
+          ]
+          machine.succeed(f"cat > /tmp/batch.json <<'EOF'\n{json.dumps(batch)}\nEOF")
+          for _ in range(2):
+              machine.succeed(
+                  "curl -sS --fail-with-body -o /tmp/answer.json -H 'Host: acme.nocturne.example.org' "
+                  "-H 'Authorization: Bearer noc_test' -H 'Content-Type: application/json' "
+                  "--data @/tmp/batch.json http://127.0.0.1:5081/api/v4/glucose/sensor/bulk"
+              )
+          machine.copy_from_machine("/tmp/answer.json")
+          answer = json.loads(machine.succeed("cat /tmp/answer.json"))
+          assert len(answer) == len(batch), f"{len(answer)} of {len(batch)} readings answered"
+          assert not any("legacyApiId" in reading for reading in answer), "xDrip+ before 2026.12.11 refuses this answer"
+          rows = machine.succeed(
+              "sudo -u postgres psql -d nocturne -tAc 'select count(*) from sensor_glucose'"
+          ).strip()
+          assert rows == str(len(batch)), f"{rows} rows for {len(batch)} readings sent twice"
+
       start_all()
 
       caddy.wait_for_unit("nocturne-gateway.service")
       caddy.wait_for_open_port(5080)
       check(caddy, "http://127.0.0.1:5080")
+      xdrip_resend(caddy)
 
       traefik.wait_for_unit("traefik.service")
       traefik.fail("systemctl cat nocturne-gateway.service")

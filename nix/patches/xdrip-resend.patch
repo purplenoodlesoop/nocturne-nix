@@ -1,0 +1,59 @@
+diff --git a/src/API/Nocturne.API/Controllers/V4/Glucose/SensorGlucoseController.cs b/src/API/Nocturne.API/Controllers/V4/Glucose/SensorGlucoseController.cs
+index 8da7f07863..d14c263e0a 100644
+--- a/src/API/Nocturne.API/Controllers/V4/Glucose/SensorGlucoseController.cs
++++ b/src/API/Nocturne.API/Controllers/V4/Glucose/SensorGlucoseController.cs
+@@ -1,5 +1,7 @@
++using System.Text.Json;
+ using Nocturne.API.Services.Alerts;
+ using Microsoft.AspNetCore.Mvc;
++using Microsoft.Extensions.Options;
+ using Nocturne.API.Attributes;
+ using Nocturne.API.Controllers.V4.Base;
+ using Nocturne.API.Models.Requests.V4;
+@@ -108,9 +110,45 @@ public class SensorGlucoseController(
+         return await ApplyAttributionAsync(model, request, existing.PatientDeviceId, ct);
+     }
+ 
++    private const string XDripApp = "xDrip+";
++
++    /// <summary>
++    /// xDrip+ sends its readings without a sync identifier, so every re-send was stored as a new row.
++    /// It keeps one reading per time, so the time identifies the reading within its data source.
++    /// </summary>
++    private static string? SyncIdentifierOf(UpsertSensorGlucoseRequest request) =>
++        string.IsNullOrEmpty(request.SyncIdentifier)
++        && request.App == XDripApp
++        && !string.IsNullOrEmpty(request.DataSource)
++            ? $"xdrip:{request.Timestamp.ToUnixTimeMilliseconds()}"
++            : request.SyncIdentifier;
++
++    /// <inheritdoc/>
++    /// <remarks>
++    /// xDrip+ builds before 2026.12.11 refuse an answer with a field they do not know, take the upload
++    /// for failed and send the same batch again without end. They know every field but
++    /// <see cref="SensorGlucose.LegacyApiId"/>, so xDrip+ is answered without it.
++    /// </remarks>
++    public override async Task<ActionResult<SensorGlucose[]>> CreateBulk(
++        [FromBody] IReadOnlyList<UpsertSensorGlucoseRequest> requests, CancellationToken ct = default)
++    {
++        var answer = await base.CreateBulk(requests, ct);
++        if (answer.Result is ObjectResult { Value: SensorGlucose[] written } result
++            && requests.All(r => r.App == XDripApp))
++        {
++            var json = HttpContext.RequestServices.GetRequiredService<IOptions<JsonOptions>>().Value.JsonSerializerOptions;
++            var readings = JsonSerializer.SerializeToNode(written, json)!.AsArray();
++            foreach (var reading in readings)
++                reading!.AsObject().Remove("legacyApiId");
++            result.Value = readings;
++        }
++
++        return answer;
++    }
++
+     protected override SensorGlucose MapCreateToModel(UpsertSensorGlucoseRequest request) => new SensorGlucose
+     {
+-        SyncIdentifier = request.SyncIdentifier,
++        SyncIdentifier = SyncIdentifierOf(request),
+         Mgdl = request.Mgdl,
+         Direction = request.Direction,
+         TrendRate = request.TrendRate,
